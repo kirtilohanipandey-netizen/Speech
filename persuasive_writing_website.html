@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persuasive Writing Mastery - SPEAK Framework</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #5a67d8, #6b46c1);
+        }
+
+        .section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .appeal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .appeal-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .appeal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .ethos { border-left-color: #e74c3c; }
+        .pathos { border-left-color: #f39c12; }
+        .logos { border-left-color: #3498db; }
+        .kairos { border-left-color: #2ecc71; }
+
+        .appeal-card h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .appeal-card .definition {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        .example {
+            background: #fff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 3px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .weak, .strong {
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .weak {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+
+        .strong {
+            background: #e8f5e8;
+            border-left: 4px solid #4caf50;
+        }
+
+        .rhetorical-examples {
+            background: #f8f9ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border: 2px solid #667eea;
+        }
+
+        .planning-template {
+            background: #fff3cd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border: 2px solid #ffc107;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .interactive-example {
+            background: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border: 2px solid #2196f3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-example:hover {
+            background: #bbdefb;
+            transform: scale(1.02);
+        }
+
+        .highlight {
+            background: #ffeb3b;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Persuasive Writing Mastery</h1>
+            <p class="subtitle">Master the SPEAK Framework for Powerful Communication</p>
+        </header>
+
+        <nav>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('home')">Home</button>
+                <button class="nav-btn" onclick="showSection('appeals')">Strategic Appeals</button>
+                <button class="nav-btn" onclick="showSection('language')">Language Power Tools</button>
+                <button class="nav-btn" onclick="showSection('rhetorical')">Rhetorical Questions</button>
+                <button class="nav-btn" onclick="showSection('integration')">Weaving It Together</button>
+            </div>
+        </nav>
+
+        <!-- HOME SECTION -->
+        <div id="home" class="section active">
+            <h2>Welcome to the SPEAK Framework</h2>
+            <p>The <strong>SPEAK Framework</strong> is your comprehensive guide to mastering persuasive writing. Whether you're crafting speeches, essays, advertisements, or any form of persuasive communication, this framework will empower you to influence and inspire your audience effectively.</p>
+            
+            <div class="example">
+                <div class="example-title">What does SPEAK stand for?</div>
+                <ul style="list-style: none; padding-left: 1rem;">
+                    <li><strong>S</strong> - Strategic Appeals (Ethos, Pathos, Logos, Kairos)</li>
+                    <li><strong>P</strong> - Powerful Language Tools</li>
+                    <li><strong>E</strong> - Engaging Rhetorical Questions</li>
+                    <li><strong>A</strong> - Artful Integration</li>
+                    <li><strong>K</strong> - Knowledge Application</li>
+                </ul>
+            </div>
+
+            <div class="planning-template">
+                <h3>Perfect for IDU Planning</h3>
+                <p>This resource is specifically designed to support Interdisciplinary Unit (IDU) planning for persuasive writing. Each section includes practical examples, templates, and assessment tools to help educators and students master the art of persuasion across different subjects and contexts.</p>
+            </div>
+        </div>
+
+        <!-- STRATEGIC APPEALS SECTION -->
+        <div id="appeals" class="section">
+            <h2>Strategic Appeals: The Foundation of Persuasion</h2>
+            <p>Aristotle identified three primary modes of persuasion, and we've added a fourth - timing. These strategic appeals form the backbone of all persuasive communication.</p>
+
+            <div class="appeal-grid">
+                <div class="appeal-card ethos">
+                    <h3>Ethos (Credibility)</h3>
+                    <p class="definition">Appeals based on the speaker's credibility, authority, and trustworthiness</p>
+                    
+                    <div class="example">
+                        <div class="example-title">Medical Advertisement Example:</div>
+                        <p>"<span class="highlight">As recommended by 9 out of 10 doctors</span>, this medication has been clinically proven effective."</p>
+                    </div>
+
+                    <div class="example">
+                        <div class="example-title">Academic Writing Example:</div>
+                        <p>"<span class="highlight">Dr. Sarah Johnson, a leading climate scientist with 20 years of research experience</span>, argues that immediate action is necessary."</p>
+                    </div>
+
+                    <p><strong>When to use:</strong> When you need to establish trust, cite experts, or build your own credibility with the audience.</p>
+                </div>
+
+                <div class="appeal-card pathos">
+                    <h3>Pathos (Emotional Appeal)</h3>
+                    <p class="definition">Appeals that target the audience's emotions, values, and desires</p>
+                    
+                    <div class="example">
+                        <div class="example-title">Charity Campaign Example:</div>
+                        <p>"<span class="highlight">Every day, thousands of children go to bed hungry</span>, their dreams overshadowed by the pain of an empty stomach."</p>
+                    </div>
+
+                    <div class="example">
+                        <div class="example-title">Environmental Appeal Example:</div>
+                        <p>"<span class="highlight">Imagine your grandchildren asking why we didn't act</span> when we still had the chance to save their planet."</p>
+                    </div>
+
+                    <p><strong>When to use:</strong> When you need to motivate action, create urgency, or connect with your audience's values and feelings.</p>
+                </div>
+
+                <div class="appeal-card logos">
+                    <h3>Logos (Logical Appeal)</h3>
+                    <p class="definition">Appeals based on reasoning, evidence, statistics, and logical arguments</p>
+                    
+                    <div class="example">
+                        <div class="example-title">Business Proposal Example:</div>
+                        <p>"<span class="highlight">Studies show that companies implementing this strategy see a 35% increase in productivity</span> within six months."</p>
+                    </div>
+
+                    <div class="example">
+                        <div class="example-title">Academic Argument Example:</div>
+                        <p>"<span class="highlight">The data clearly demonstrates a correlation</span> between regular exercise and improved cognitive function in students aged 12-18."</p>
+                    </div>
+
+                    <p><strong>When to use:</strong> When addressing analytical audiences, presenting research, or building systematic arguments.</p>
+                </div>
+
+                <div class="appeal-card kairos">
+                    <h3>Kairos (Timing & Context)</h3>
+                    <p class="definition">Appeals that consider the perfect moment and situational context for persuasion</p>
+                    
+                    <div class="example">
+                        <div class="example-title">Political Speech Example:</div>
+                        <p>"<span class="highlight">Now, in this moment of crisis</span>, we must choose between fear and hope, between division and unity."</p>
+                    </div>
+
+                    <div class="example">
+                        <div class="example-title">Marketing Example:</div>
+                        <p>"<span class="highlight">Limited time offer - only available during back-to-school season</span> when students need it most."</p>
+                    </div>
+
+                    <p><strong>When to use:</strong> When timing is crucial, during significant events, or when context adds urgency to your message.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LANGUAGE POWER TOOLS SECTION -->
+        <div id="language" class="section">
+            <h2>Language Power Tools</h2>
+            <p>The words you choose can make the difference between a forgettable message and one that moves people to action. Master these language tools to amplify your persuasive power.</p>
+
+            <h3>Collective Nouns: The Power of Unity</h3>
+            <p>Collective nouns create a sense of belonging, shared identity, and collective action. They transform individual readers into part of something bigger.</p>
+
+            <div class="comparison">
+                <div class="weak">
+                    <h4>❌ Weak Individual Focus</h4>
+                    <p>"You should recycle your bottles."</p>
+                    <p>"Each person needs to vote."</p>
+                    <p>"Students must study harder."</p>
+                </div>
+                <div class="strong">
+                    <h4>✅ Strong Collective Power</h4>
+                    <p>"<span class="highlight">Our community</span> can lead the recycling revolution."</p>
+                    <p>"<span class="highlight">The nation</span> depends on our collective voice."</p>
+                    <p>"<span class="highlight">This generation</span> will define the future of education."</p>
+                </div>
+            </div>
+
+            <div class="example">
+                <div class="example-title">Powerful Collective Nouns:</div>
+                <p><strong>Community, nation, generation, society, humanity, team, family, movement, coalition, alliance</strong></p>
+            </div>
+
+            <h3>Dynamic Verbs: Action That Persuades</h3>
+            <p>Strong verbs create momentum and urgency. They transform passive observations into active calls for engagement.</p>
+
+            <div class="comparison">
+                <div class="weak">
+                    <h4>❌ Weak, Passive Verbs</h4>
+                    <p>"Climate change <em>is</em> a problem."</p>
+                    <p>"We <em>should consider</em> new policies."</p>
+                    <p>"Education <em>needs</em> improvement."</p>
+                </div>
+                <div class="strong">
+                    <h4>✅ Strong, Active Verbs</h4>
+                    <p>"Climate change <span class="highlight">threatens</span> our future."</p>
+                    <p>"We must <span class="highlight">demand</span> immediate policy reform."</p>
+                    <p>"Let's <span class="highlight">revolutionize</span> education together."</p>
+                </div>
+            </div>
+
+            <div class="interactive-example">
+                <div class="example-title">Power Verb Categories:</div>
+                <p><strong>Action Verbs:</strong> Transform, revolutionize, ignite, unleash, forge</p>
+                <p><strong>Urgency Verbs:</strong> Demand, urge, compel, drive, propel</p>
+                <p><strong>Unity Verbs:</strong> Unite, rally, mobilize, galvanize, champion</p>
+                <p><strong>Impact Verbs:</strong> Shatter, breakthrough, overcome, triumph, achieve</p>
+            </div>
+        </div>
+
+        <!-- RHETORICAL QUESTIONS SECTION -->
+        <div id="rhetorical" class="section">
+            <h2>The Art of Rhetorical Questions</h2>
+            <p>Rhetorical questions are one of the most powerful tools in persuasive writing. They engage the audience's mind, guide their thinking, and create emotional connection without requiring an answer.</p>
+
+            <h3>Why Rhetorical Questions Work</h3>
+            <ul class="checklist">
+                <li>They activate the reader's internal dialogue</li>
+                <li>They create anticipation for your answer</li>
+                <li>They make complex ideas more accessible</li>
+                <li>They build emotional investment in your argument</li>
+                <li>They guide the audience to your desired conclusion</li>
+            </ul>
+
+            <div class="rhetorical-examples">
+                <h3>Types of Rhetorical Questions</h3>
+                
+                <div class="example">
+                    <div class="example-title">1. Challenge Questions (Question assumptions)</div>
+                    <p>"<span class="highlight">Why do we accept that some children receive better education than others?</span>"</p>
+                    <p>"<span class="highlight">Is it really impossible to solve climate change, or do we lack the will?</span>"</p>
+                </div>
+
+                <div class="example">
+                    <div class="example-title">2. Consequence Questions (Explore outcomes)</div>
+                    <p>"<span class="highlight">What kind of world are we leaving for our children?</span>"</p>
+                    <p>"<span class="highlight">How will history judge our response to this crisis?</span>"</p>
+                </div>
+
+                <div class="example">
+                    <div class="example-title">3. Value Questions (Connect to beliefs)</div>
+                    <p>"<span class="highlight">Isn't every life worth saving?</span>"</p>
+                    <p>"<span class="highlight">Don't we all deserve equal opportunities to succeed?</span>"</p>
+                </div>
+
+                <div class="example">
+                    <div class="example-title">4. Action Questions (Motivate engagement)</div>
+                    <p>"<span class="highlight">What are you waiting for?</span>"</p>
+                    <p>"<span class="highlight">If not now, when? If not us, who?</span>"</p>
+                </div>
+            </div>
+
+            <h3>Strategic Placement</h3>
+            <p><strong>Opening:</strong> Hook readers with thought-provoking questions</p>
+            <p><strong>Transitions:</strong> Guide readers from one idea to the next</p>
+            <p><strong>Emphasis:</strong> Highlight key points with emotional questions</p>
+            <p><strong>Closing:</strong> Leave readers with powerful questions to ponder</p>
+        </div>
+
+        <!-- INTEGRATION SECTION -->
+        <div id="integration" class="section">
+            <h2>Weaving It All Together</h2>
+            <p>True persuasive mastery comes from seamlessly integrating all elements of the SPEAK framework. Here's how to create compelling, unified persuasive pieces.</p>
+
+            <div class="planning-template">
+                <h3>IDU Planning Template</h3>
+                <h4>Pre-Writing Analysis</h4>
+                <ul class="checklist">
+                    <li><strong>Audience:</strong> Who are you trying to persuade?</li>
+                    <li><strong>Purpose:</strong> What specific action do you want them to take?</li>
+                    <li><strong>Context:</strong> When and where will this be read/heard?</li>
+                    <li><strong>Opposition:</strong> What counterarguments must you address?</li>
+                </ul>
+
+                <h4>Strategic Appeal Planning</h4>
+                <ul class="checklist">
+                    <li><strong>Ethos:</strong> What credibility will you establish?</li>
+                    <li><strong>Pathos:</strong> What emotions will you evoke?</li>
+                    <li><strong>Logos:</strong> What evidence will you present?</li>
+                    <li><strong>Kairos:</strong> How will you use timing/context?</li>
+                </ul>
+
+                <h4>Language Strategy</h4>
+                <ul class="checklist">
+                    <li><strong>Collective Identity:</strong> How will you create "we" feeling?</li>
+                    <li><strong>Action Verbs:</strong> What strong verbs will drive your message?</li>
+                    <li><strong>Key Questions:</strong> What rhetorical questions will guide thinking?</li>
+                </ul>
+            </div>
+
+            <div class="example">
+                <div class="example-title">Sample Integration: Environmental Action Essay</div>
+                <p><strong>Opening with Kairos + Rhetorical Question:</strong></p>
+                <p>"<span class="highlight">As we stand at this critical crossroads in human history, we must ask ourselves: what legacy will we leave?</span>" (Kairos + Question)</p>
+                
+                <p><strong>Establishing Ethos:</strong></p>
+                <p>"<span class="highlight">Leading scientists from Harvard, MIT, and Stanford</span> have reached an unprecedented consensus..." (Credibility)</p>
+                
+                <p><strong>Building Pathos with Collective Language:</strong></p>
+                <p>"<span class="highlight">Our global community</span> faces a threat that <span class="highlight">transcends</span> borders, politics, and differences." (Collective noun + power verb + emotion)</p>
+                
+                <p><strong>Supporting with Logos:</strong></p>
+                <p>"The data is unambiguous: <span class="highlight">temperatures have risen 1.2°C since pre-industrial times</span>, and we're seeing the consequences in record-breaking floods, droughts, and storms worldwide." (Evidence + examples)</p>
+                
+                <p><strong>Call to Action with Questions:</strong></p>
+                <p>"<span class="highlight">Will we be the generation that turned the tide, or the one that let it slip away? The choice—and the power—is ours.</span>" (Challenge + empowerment)</p>
+            </div>
+
+            <div class="interactive-example">
+                <h3>Assessment Rubric for Persuasive Writing</h3>
+                <p><strong>Strategic Appeals (25 points):</strong> Effective use of ethos, pathos, logos, and kairos</p>
+                <p><strong>Language Power (25 points):</strong> Strong verbs, collective nouns, impactful word choice</p>
+                <p><strong>Rhetorical Questions (20 points):</strong> Purposeful, well-placed questions that enhance argument</p>
+                <p><strong>Integration (20 points):</strong> Seamless weaving of all elements</p>
+                <p><strong>Overall Impact (10 points):</strong> Compelling, persuasive, and memorable</p>
+            </div>
+
+            <div class="planning-template">
+                <h3>Quick Integration Checklist</h3>
+                <ul class="checklist">
+                    <li>Does my opening grab attention and establish credibility?</li>
+                    <li>Have I connected emotionally with my audience?</li>
+                    <li>Is my evidence strong and well-presented?</li>
+                    <li>Am I using the right moment/context effectively?</li>
+                    <li>Do my word choices create energy and unity?</li>
+                    <li>Are my rhetorical questions purposeful and impactful?</li>
+                    <li>Does everything work together toward my goal?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Add hover effects to examples
+        document.addEventListener('DOMContentLoaded', function() {
+            const examples = document.querySelectorAll('.example');
+            examples.forEach(example => {
+                example.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                });
+                example.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+
+            // Add click effect to interactive examples
+            const interactiveExamples = document.querySelectorAll('.interactive-example');
+            interactiveExamples.forEach(example => {
+                example.addEventListener('click', function() {
+                    this.style.animation = 'pulse 0.6s ease-in-out';
+                    setTimeout(() => {
+                        this.style.animation = '';
+                    }, 600);
+                });
+            });
+        });
+
+        // Add pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
